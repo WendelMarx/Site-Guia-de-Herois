@@ -1,0 +1,159 @@
+
+/* 🎴 Card */
+.champion {
+
+    background: var(--color-dark-card);
+    border-radius: 14px;
+    overflow: hidden;
+    color: var(--color-light);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    animation: slideUp 0.6s ease forwards;
+}
+
+/* Glow nas bordas */
+.champion::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    padding: 2px;
+    background: linear-gradient(135deg, var(--color-cyan), var(--color-gold), var(--color-red), var(--color-cyan));
+    background-size: 400% 400%;
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    animation: borderGlow 6s linear infinite;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.champion:hover::before {
+    opacity: 1;
+}
+
+.champion:hover {
+    transform: translateY(-6px) scale(1.04);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+}
+
+/* 🖼 Imagem */
+.champion img.imgChampionOne {
+    position: relative;
+    display: inline-block;
+    border-width: 1px;
+    border-color: var(--color--cyan);
+    border-style: solid;
+    border-radius: 1rem 1rem 0 0;
+    border-bottom: none;
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.champion:hover img.imgChampionOne {
+    transform: scale(1.08);
+    filter: brightness(1.2) contrast(1.1);
+}
+
+/* 📝 Descrição */
+.imgChampionDescription {
+
+    position: absolute;
+    top: 30%;
+    left: 5%;
+}
+
+.descriptionChampion {
+    padding: 15px;
+    background: var(--color-overlay);
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Nome */
+.nameChampion {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--color-gold);
+    margin-bottom: 10px;
+    text-shadow: 0 0 6px rgba(255, 215, 0, 0.4);
+}
+
+/* Função */
+.function {
+    font-size: 14px;
+    color: var(--color-cyan);
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+/* 📖 Lore */
+.lore {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 10px;
+    border-radius: 8px;
+    margin-top: auto;
+    max-height: 120px;
+    overflow-y: auto;
+    transition: max-height 0.4s ease;
+}
+
+.champion:hover .lore {
+    max-height: 180px;
+}
+
+/* Scroll */
+.lore::-webkit-scrollbar {
+    width: 6px;
+}
+
+.lore::-webkit-scrollbar-thumb {
+    background: var(--color-cyan);
+    border-radius: 10px;
+}
+
+.lore::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+/* ✨ Animações */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes borderGlow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}

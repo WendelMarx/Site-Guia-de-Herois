@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./CSS/reset.css">
+    <link rel="stylesheet" href="./CSS/style.css">
+    <link rel="stylesheet" href="./CSS/championStyle.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+        rel="stylesheet">
+
+
+    <title>Guia de campeões - Summoner’s Guide</title>
+</head>
+
+<body>
+
+    <header id="nav-bar">
+        <h1>Summoner’s <span>Guide</span></h1>
+        <nav>
+            <a href="#">Início</a>
+            <a href="#">Campeões</a>
+            <a href="#">Itens</a>
+            <a href="#">Contato</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <aside class="filterMenu">
+            <p>Filtrar por função:</p>
+            <select id="roleFilter">
+                <option value="all">Todos</option>
+                <option value="tank">Tank</option>
+                <option value="assassin">Assassino</option>
+                <option value="mage">Mago</option>
+                <option value="marksman">Atirador</option>
+                <option value="support">Suporte</option>
+            </select>
+            <select id="exhibitFilter" >
+                <option value="30" selected>30 por página</option>
+                <option value="45">45 por página</option>
+                <option value="60">60 por página</option>
+            </select>
+            <select name="orderFilter" id="order">
+                    <option value="alphabetical">Alfabética crescente</option>
+                    <option value="-alphabetical">Alfabética decrescente</option>
+                    <option value="Launch">Lançamento crescente</option>
+                    <option value="-Launch">Lançamento decrescente</option>
+                </select>
+        </aside>
+
+        <section>
+            <h1><span class="firstTitle">ESCOLHA O SEU </span><span class="secondTitle">CAMPEÃO</span></h1>
+            <ul id="listChampions">
+
+            </ul>
+        </section>
+        
+    </main>
+    <script src="./JavaScript/main.js"></script>
+</body>
+
+</html>
