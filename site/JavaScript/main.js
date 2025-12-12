@@ -95,3 +95,4 @@ function displayChampions() {
 document.getElementById("roleFilter")?.addEventListener("change", displayChampions);
 document.getElementById("exhibitFilter")?.addEventListener("change", displayChampions);
 document.addEventListener("DOMContentLoaded", fetchChampions);
+	
