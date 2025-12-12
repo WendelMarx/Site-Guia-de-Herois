@@ -58,11 +58,11 @@ async function fetchChampions() {
 function displayChampions() {
 	if (!listChampionsContainer) return;
 
-	const roleFilterElement = document.getElementById("roleFilter");
 	const exhibitFilterElement = document.getElementById("exhibitFilter");
+	const roleFilterElement = document.getElementById("roleFilter");
 
-	const roleFilter = roleFilterElement ? roleFilterElement.value : "all";
 	const quantityFilter = exhibitFilterElement ? parseInt(exhibitFilterElement.value) : allChampions.length;
+	const roleFilter = roleFilterElement ? roleFilterElement.value : "all";
 
 	let filteredChampions = allChampions;
 	if (roleFilter !== "all") {
@@ -87,13 +87,11 @@ function displayChampions() {
 	}).join("");
 
 	listChampionsContainer.innerHTML = html;
+	listChampionsContainer.innerHTML += `<button onclick= "previousPageApi" type="button" id="previousListChampions"> anterior</button>`;
 	listChampionsContainer.innerHTML += `<button onclick= "nextPageApi" type="button" id="nextListChampions"> proximo</button>`;
 }
 
-function nextPageApi(){
-	
-}
 
-document.getElementById("roleFilter")?.addEventListener("change", displayChampions());
-document.getElementById("exhibitFilter")?.addEventListener("change", displayChampions());
+document.getElementById("roleFilter")?.addEventListener("change", displayChampions);
+document.getElementById("exhibitFilter")?.addEventListener("change", displayChampions);
 document.addEventListener("DOMContentLoaded", fetchChampions);
